@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-10-31T13:55:10.609016Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -565,7 +565,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "color", git = "https://github.com/ry-yoshida-dev/Color.git" },
-    { name = "matplotlib", specifier = ">=3.11" },
+    { name = "matplotlib", specifier = ">=3.10" },
     { name = "matplotlib-fontja" },
     { name = "numpy" },
     { name = "pillow" },

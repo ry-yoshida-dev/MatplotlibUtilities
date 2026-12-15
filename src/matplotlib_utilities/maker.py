@@ -1,9 +1,12 @@
 # pyright: reportUnknownMemberType=false
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
-from matplotlib.typing import RcKeyType
 
 from .layout import GraphLayout
 from .mixin.axis import AxisMixin
@@ -14,6 +17,10 @@ from .utils import (
     RowColumnIndex,
     SubplotIndex,
 )
+
+if TYPE_CHECKING:
+    # Only for type checking: matplotlib.typing names it from 3.11, and Pyodide ships 3.10.
+    from matplotlib.typing import RcKeyType
 
 GLOBAL_STYLE_KEYS: tuple[RcKeyType, ...] = ("font.size", "font.family")
 
