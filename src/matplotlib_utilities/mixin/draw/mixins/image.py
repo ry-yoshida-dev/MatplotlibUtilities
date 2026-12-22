@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+from array_type import NumericArray
 from matplotlib.axes import Axes
 from matplotlib.cm import ScalarMappable
 from matplotlib.collections import QuadMesh
@@ -15,7 +16,6 @@ from mpl_toolkits.axes_grid1.axes_divider import AxesDivider
 from PIL.Image import Image as PILImage
 
 from ....protocols import MakerCanvas
-from ....types import NumericArray
 from ....utils import SubplotIndex
 from ..parameters import (
     ColorbarParameters,

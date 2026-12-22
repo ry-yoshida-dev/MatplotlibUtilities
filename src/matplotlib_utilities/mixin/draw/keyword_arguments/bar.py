@@ -1,6 +1,7 @@
 from typing import Literal, TypedDict
 
-from ....types import NumericArray
+from array_type import NumericArray
+
 from ....utils.color import MplColor
 
 

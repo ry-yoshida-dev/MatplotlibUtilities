@@ -2,8 +2,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
+from array_type import NumericArray
 
-from .....types import NumericArray
 from .....utils import ColorbarExtend
 from .....utils.color import MplColor
 from .norm import NormParameters

@@ -5,9 +5,9 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 import numpy as np
+from array_type import NumericArray
 
 from ....protocols import MakerCanvas
-from ....types import NumericArray
 from ....utils import SubplotIndex
 from ..parameters import PieParameters
 

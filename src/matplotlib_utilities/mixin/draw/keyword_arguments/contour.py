@@ -1,10 +1,10 @@
 from collections.abc import Sequence
 from typing import Literal, TypedDict
 
+from array_type import NumericArray
 from matplotlib.colors import Normalize
 from matplotlib.typing import LineStyleType
 
-from ....types import NumericArray
 from ....utils.color import MplColor
 
 

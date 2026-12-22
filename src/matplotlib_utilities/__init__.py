@@ -1,3 +1,5 @@
+from array_type import NumericArray
+
 from .font_family import FontFamily
 from .keyword_subparameter import KeywordSubparameters
 from .layout import GraphLayout
@@ -62,7 +64,7 @@ from .mixin.draw.parameters import (
 from .parameter import GraphParameters
 from .protocols import MakerCanvas
 from .subparameter import Subparameters
-from .types import NumericArray, SubplotAxesGrid
+from .types import SubplotAxesGrid
 from .utils import (
     ArrowStyle,
     BarAlign,

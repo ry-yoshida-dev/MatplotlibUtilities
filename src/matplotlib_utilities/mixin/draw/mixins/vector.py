@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import numpy as np
+from array_type import NumericArray
 
 from ....protocols import MakerCanvas
-from ....types import NumericArray
 from ....utils import SubplotIndex
 from ..parameters import ArrowParameters, QuiverParameters, StreamplotParameters
 from .argument_validator import ArgumentValidator

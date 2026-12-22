@@ -5,10 +5,10 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 import numpy as np
+from array_type import NumericArray
 from matplotlib.collections import PolyCollection, QuadMesh
 
 from ....protocols import MakerCanvas
-from ....types import NumericArray
 from ....utils import SubplotIndex
 from ..parameters import (
     BoxplotParameters,

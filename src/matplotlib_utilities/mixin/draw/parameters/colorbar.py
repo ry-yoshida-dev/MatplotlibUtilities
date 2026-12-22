@@ -1,6 +1,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from array_type import NumericArray
 from matplotlib.axes import Axes
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
@@ -8,7 +9,6 @@ from matplotlib.ticker import Formatter, Locator
 from mpl_toolkits.axes_grid1.axes_divider import AxesDivider
 
 from ....subparameter import Subparameters
-from ....types import NumericArray
 from ....utils import ColorbarExtend, ColorbarSpacing, ColorMap, Location
 from ..keyword_arguments import ColorbarKeywordArguments
 from .base import ArtistParameters, CmapParameters, LabelParameters
