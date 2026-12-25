@@ -21,8 +21,8 @@ dependencies = [
     "matplotlib-fontja",
     "numpy",
     "pillow",
-    "color @ git+https://github.com/ry-yoshida-dev/Color.git",
-    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
+    "color @ git+https://github.com/ry-yoshida-dev/Color.git@main",
+    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@main",
 ]
 
 [project.urls]

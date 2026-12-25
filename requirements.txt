@@ -3,4 +3,4 @@ matplotlib-fontja
 numpy
 pillow
 pytest
-color @ git+https://github.com/ry-yoshida-dev/Color.git
+color @ git+https://github.com/ry-yoshida-dev/Color.git@main
