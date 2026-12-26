@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T12:20:33.641638Z"
+exclude-newer = "2026-12-19T14:19:29.321509Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -104,15 +104,15 @@ wheels = [
 
 [[package]]
 name = "color"
-version = "0.1.1"
+version = "0.2.0"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.1.1/color-0.1.1.tar.gz", hash = "sha256:37d8a454379778b4a0a815e1e6014607f9ae0985b078a5e2a24548178b32063a" }
+sdist = { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.2.0/color-0.2.0.tar.gz", hash = "sha256:681a6bddcc8144d099acb5bc3eda32a0bc4759539a356f391be2d743a670adf7" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.1.1/color-0.1.1-py3-none-any.whl", hash = "sha256:5a7903f03fe264e4edb875481847c5d199bf50a17ef14a3dbed195c48e143daf" },
+    { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.2.0/color-0.2.0-py3-none-any.whl", hash = "sha256:f5282a350f0626236e128783712b285d55aaca7d49e5b04f88fef4d5d023e9e6" },
 ]
 
 [[package]]
@@ -587,7 +587,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "array-type", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
-    { name = "color", specifier = ">=0.1.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "color", specifier = ">=0.2.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "matplotlib-fontja" },
     { name = "numpy" },
