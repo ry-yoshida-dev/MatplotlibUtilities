@@ -10,10 +10,14 @@ resolution-markers = [
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
+[options.exclude-newer-package]
+array-type = false
+color = false
+
 [[package]]
 name = "array-type"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=main#9000dfb88da405c2bff976895afdfff6a76096b4" }
+source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=v0.1.0#619a0297515cc297cee72c45f70ea758f739c52c" }
 dependencies = [
     { name = "numpy" },
 ]
@@ -96,8 +100,8 @@ wheels = [
 
 [[package]]
 name = "color"
-version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/Color.git?rev=auto-refactoring#9a7fb3e5a06b19b6a122aacec4b1b07bb87a6a38" }
+version = "0.1.1"
+source = { git = "https://github.com/ry-yoshida-dev/Color.git?rev=auto-refactoring#8c9db6606c32e1d2093a30b09c2db15b78c568bc" }
 dependencies = [
     { name = "numpy" },
     { name = "typing-extensions" },
@@ -574,7 +578,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=main" },
+    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=v0.1.0" },
     { name = "color", git = "https://github.com/ry-yoshida-dev/Color.git?rev=auto-refactoring" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "matplotlib-fontja" },
