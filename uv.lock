@@ -97,7 +97,7 @@ wheels = [
 [[package]]
 name = "color"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/Color.git?rev=main#9daddc25c5289d0d2e044ffb7acc12f7e9551141" }
+source = { git = "https://github.com/ry-yoshida-dev/Color.git?rev=auto-refactoring#9a7fb3e5a06b19b6a122aacec4b1b07bb87a6a38" }
 dependencies = [
     { name = "numpy" },
     { name = "typing-extensions" },
@@ -575,7 +575,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=main" },
-    { name = "color", git = "https://github.com/ry-yoshida-dev/Color.git?rev=main" },
+    { name = "color", git = "https://github.com/ry-yoshida-dev/Color.git?rev=auto-refactoring" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "matplotlib-fontja" },
     { name = "numpy" },
