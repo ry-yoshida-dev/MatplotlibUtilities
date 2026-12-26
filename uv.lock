@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer = "2026-12-19T12:20:33.641638Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -17,9 +17,13 @@ color = false
 [[package]]
 name = "array-type"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=v0.1.0#619a0297515cc297cee72c45f70ea758f739c52c" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/ArrayType/releases/download/v0.1.0/array_type-0.1.0.tar.gz", hash = "sha256:9bc450039ef8919037d5f1b4e0645434271653b32ed7a3f474f7de0b56561a71" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/ArrayType/releases/download/v0.1.0/array_type-0.1.0-py3-none-any.whl", hash = "sha256:c26839c63ac8108cb09531525bc6a685ef40fd974cc09f660a2e93e221598416" },
 ]
 
 [[package]]
@@ -101,10 +105,14 @@ wheels = [
 [[package]]
 name = "color"
 version = "0.1.1"
-source = { git = "https://github.com/ry-yoshida-dev/Color.git?rev=auto-refactoring#8c9db6606c32e1d2093a30b09c2db15b78c568bc" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
     { name = "typing-extensions" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.1.1/color-0.1.1.tar.gz", hash = "sha256:37d8a454379778b4a0a815e1e6014607f9ae0985b078a5e2a24548178b32063a" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.1.1/color-0.1.1-py3-none-any.whl", hash = "sha256:5a7903f03fe264e4edb875481847c5d199bf50a17ef14a3dbed195c48e143daf" },
 ]
 
 [[package]]
@@ -578,8 +586,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "array-type", git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=v0.1.0" },
-    { name = "color", git = "https://github.com/ry-yoshida-dev/Color.git?rev=auto-refactoring" },
+    { name = "array-type", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "color", specifier = ">=0.1.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "matplotlib-fontja" },
     { name = "numpy" },
