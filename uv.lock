@@ -97,7 +97,7 @@ wheels = [
 [[package]]
 name = "color"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/Color.git?rev=main#e3358a06feba099ea00918f3caea42fbea0c36ef" }
+source = { git = "https://github.com/ry-yoshida-dev/Color.git?rev=main#9daddc25c5289d0d2e044ffb7acc12f7e9551141" }
 dependencies = [
     { name = "numpy" },
     { name = "typing-extensions" },
