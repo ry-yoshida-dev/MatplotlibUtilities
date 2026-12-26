@@ -21,8 +21,8 @@ dependencies = [
     "matplotlib-fontja",
     "numpy",
     "pillow",
-    "color @ git+https://github.com/ry-yoshida-dev/Color.git",
-    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
+    "color>=0.1.1",
+    "array-type>=0.1.0",
 ]
 
 [project.urls]
@@ -60,6 +60,16 @@ dev = [
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {array-type = false, color = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
+explicit = true
+
+[tool.uv.sources]
+array-type = {index = "ry-yoshida-dev"}
+color = {index = "ry-yoshida-dev"}
 
 [tool.ruff]
 target-version = "py312"
