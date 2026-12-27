@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T14:19:30.250078Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -104,15 +104,15 @@ wheels = [
 
 [[package]]
 name = "color"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.2.0/color-0.2.0.tar.gz", hash = "sha256:681a6bddcc8144d099acb5bc3eda32a0bc4759539a356f391be2d743a670adf7" }
+sdist = { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.3.0/color-0.3.0.tar.gz", hash = "sha256:b33a87b9dce268e9b31723868a81011f181e00a07082a5a398e8ab0042d95757" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.2.0/color-0.2.0-py3-none-any.whl", hash = "sha256:f5282a350f0626236e128783712b285d55aaca7d49e5b04f88fef4d5d023e9e6" },
+    { url = "https://github.com/ry-yoshida-dev/Color/releases/download/v0.3.0/color-0.3.0-py3-none-any.whl", hash = "sha256:ea6b5ccadcb6fd4e27ddad12f3e3f39acae25c8ed2e86c690abbcc9b5696ceff" },
 ]
 
 [[package]]
