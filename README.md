@@ -19,7 +19,7 @@ MatplotlibUtilities (`matplotlib_utilities`) wraps common Matplotlib workflows b
 Own dependencies such as `color` and `array-type` come from the ry-yoshida-dev package index:
 
 ```bash
-pip install . --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
+uv pip install . --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
 ```
 
 ## Usage
