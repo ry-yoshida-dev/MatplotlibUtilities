@@ -9,12 +9,15 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pytest
+from matplotlib.colors import LogNorm
 
 from matplotlib_utilities import (
     LineParameters,
     MatplotGraphMaker,
     Orientation,
     PlotParameters,
+    ScatterParameters,
 )
 
 
@@ -69,3 +72,19 @@ def test_vector_fields_colored_by_value_accept_a_colorbar() -> None:
     colorbar = maker.set_colorbar(mappable=streamlines.lines)
     assert colorbar.mappable is streamlines.lines
     plt.close(maker.fig)
+
+
+def test_scatter_applies_the_given_norm() -> None:
+    maker = MatplotGraphMaker()
+    norm = LogNorm(vmin=1.0, vmax=100.0)
+    x = np.arange(3.0)
+    points = maker.scatter(
+        x=x, y=x, subparams=ScatterParameters(c=np.array([1.0, 10.0, 100.0]), norm=norm)
+    )
+    assert points.norm is norm
+    plt.close(maker.fig)
+
+
+def test_scatter_rejects_norm_combined_with_limits() -> None:
+    with pytest.raises(ValueError, match="norm cannot be combined"):
+        _ = ScatterParameters(c=np.arange(3.0), norm=LogNorm(), vmin=1.0)
