@@ -21,6 +21,8 @@ Unit tests for the `matplotlib_utilities` package, drawn non-interactively.
 | [test_distribution.py](./test_distribution.py) | Histograms, box and violin plots, and 2-D binning. |
 | [test_pie.py](./test_pie.py) | Pie charts and wedge styling. |
 | [test_colorbar_and_line_styles.py](./test_colorbar_and_line_styles.py) | Colorbars, line styles and level validation. |
+| [test_axis.py](./test_axis.py) | Labels, limits, ticks and grid of one axis, and layout positions. |
+| [test_parameter_limits.py](./test_parameter_limits.py) | The last accepted and the first rejected value of every bounded parameter. |
 | [test_grid_values.py](./test_grid_values.py) | Contours, pseudocolor meshes, streamlines, image scatter and spans. |
 | [test_readme_figures.py](./test_readme_figures.py) | Example figures of the drawing methods, and their regeneration. |
 | [test_readme_axis_figures.py](./test_readme_axis_figures.py) | Example figures of the axis methods, and their regeneration. |

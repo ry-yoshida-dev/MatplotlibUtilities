@@ -272,3 +272,40 @@ def test_span_rejects_an_empty_range(maker: MatplotGraphMaker) -> None:
 def test_parameters_reject_invalid_settings(build: Callable[[], object]) -> None:
     with pytest.raises(ValueError):
         _ = build()
+
+
+@pytest.mark.parametrize(
+    "draw", [MatplotGraphMaker.contour, MatplotGraphMaker.contourf]
+)
+def test_contours_lie_on_the_given_grid(
+    draw: Callable[..., ContourSet], maker: MatplotGraphMaker
+) -> None:
+    x, y = np.meshgrid(np.linspace(10.0, 14.0, 10), np.linspace(-3.0, -1.0, 8))
+    _ = draw(maker, z=x + y, x=x, y=y)
+    subplot = _subplot(maker)
+    assert subplot.get_xlim() == (10.0, 14.0)
+    assert subplot.get_ylim() == (-3.0, -1.0)
+
+
+def test_contours_without_a_grid_use_the_array_indices(
+    maker: MatplotGraphMaker,
+) -> None:
+    _ = maker.contour(z=GRID_Z)
+    assert _subplot(maker).get_xlim() == (0.0, 9.0)
+    assert _subplot(maker).get_ylim() == (0.0, 7.0)
+
+
+def test_a_grid_needs_both_coordinates(maker: MatplotGraphMaker) -> None:
+    with pytest.raises(ValueError, match="x and y"):
+        _ = maker.contour(z=GRID_Z, x=GRID_X)
+    with pytest.raises(ValueError, match="x and y"):
+        _ = maker.contour(z=GRID_Z, y=GRID_Y)
+
+
+def test_streamlines_take_values_of_the_shape_of_the_field(
+    maker: MatplotGraphMaker,
+) -> None:
+    with pytest.raises(ValueError, match="color_values must have the shape of u"):
+        _ = maker.streamplot(
+            x=GRID_X, y=GRID_Y, u=GRID_X, v=GRID_Y, color_values=GRID_Z[:-1]
+        )
