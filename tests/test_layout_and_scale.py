@@ -1,20 +1,25 @@
-"""Axis scales and shared axes."""
+"""Axis scales, shared axes and automatic spacing."""
 
 from __future__ import annotations
+
+from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 from matplotlib.axes import Axes
+from matplotlib.transforms import Bbox
 
 from matplotlib_utilities import (
     AxisScale,
     AxisSharing,
     GraphAxis,
     GraphLayout,
+    GraphParameters,
     MatplotGraphMaker,
     TableAxis,
 )
@@ -107,3 +112,29 @@ def test_tick_labels_stay_when_neighbors_do_not_share_the_axis() -> None:
             assert _is_x_labeled(axes)
             assert _is_y_labeled(axes)
     plt.close(maker.fig)
+
+
+def test_auto_layout_keeps_labels_and_colorbars_apart(tmp_path: Path) -> None:
+    maker = MatplotGraphMaker(
+        layout=GraphLayout.from_row_column(row=2, column=2),
+        parameters=GraphParameters(
+            figsize=(6.0, 4.0), dpi=100, is_auto_layout_enabled=True
+        ),
+    )
+    boxes: list[list[Axes]] = []
+    for number in range(4):
+        mesh = maker.pcolormesh(z=np.arange(25.0).reshape(5, 5) * 1e3, index=number)
+        colorbar = maker.set_colorbar(mappable=mesh, index=number)
+        maker.set_title(title="title", index=number)
+        maker.set_label(label="x", axis=GraphAxis.X, index=number)
+        maker.set_label(label="y", axis=GraphAxis.Y, index=number)
+        boxes.append([maker.access_subplot(index=number), colorbar.ax])
+    save_path = tmp_path / "figure.png"
+    maker.finalize(save_path=str(save_path), is_showing_result_enabled=False)
+    assert save_path.is_file()
+    extents: list[Bbox] = []
+    for group in boxes:
+        group_extents = [axes.get_tightbbox() for axes in group]
+        extents.append(Bbox.union([box for box in group_extents if box is not None]))
+    for number, extent in enumerate(extents):
+        assert not any(extent.overlaps(other) for other in extents[number + 1 :])

@@ -12,7 +12,7 @@ Unit tests for the `matplotlib_utilities` package, drawn non-interactively.
 | [test.py](./test.py) | Smoke tests of the maker. |
 | [test_maker_usability.py](./test_maker_usability.py) | Default subplot index, layout validation and `finalize` cleanup. |
 | [test_figure_helpers.py](./test_figure_helpers.py) | Figure title, unused subplots and grid placement. |
-| [test_layout_and_scale.py](./test_layout_and_scale.py) | Axis scales and shared axes. |
+| [test_layout_and_scale.py](./test_layout_and_scale.py) | Axis scales, shared axes and automatic spacing. |
 | [test_returned_artists.py](./test_returned_artists.py) | Artists returned by the drawing methods, and scatter normalization. |
 | [test_keyword_arguments.py](./test_keyword_arguments.py) | Parameter dataclasses consistent with the TypedDicts their `to_dict` returns. |
 | [test_bar.py](./test_bar.py) | Vertical bars. |

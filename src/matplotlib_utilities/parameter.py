@@ -18,6 +18,9 @@ class GraphParameters:
         The width of the space between the subplots.
     h_space: float
         The height of the space between the subplots.
+    is_auto_layout_enabled: bool
+        Whether to fit the spacing to the labels, titles and colorbars so that
+        subplots do not overlap. When enabled, w_space and h_space are not used.
     dpi: int
         The resolution of the image.
     figsize: tuple[float, float]
@@ -28,6 +31,7 @@ class GraphParameters:
     font_family: FontFamily = FontFamily.DEFAULT
     w_space: float = 0.2
     h_space: float = 0.2
+    is_auto_layout_enabled: bool = False
     dpi: int = 250
     figsize: tuple[float, float] = field(default_factory=lambda: (5.0, 3.0))
 

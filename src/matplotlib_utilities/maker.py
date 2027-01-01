@@ -83,10 +83,11 @@ class MatplotGraphMaker(DrawMixin, AxisMixin):
             Whether to show the result.
         """
         self.hide_unused_subplots()
-        self.fig.subplots_adjust(
-            wspace=self.parameters.w_space,
-            hspace=self.parameters.h_space,
-        )
+        if not self.parameters.is_auto_layout_enabled:
+            self.fig.subplots_adjust(
+                wspace=self.parameters.w_space,
+                hspace=self.parameters.h_space,
+            )
         if save_path is not None:
             self.fig.savefig(save_path, bbox_inches="tight")
         if is_showing_result_enabled:
@@ -188,9 +189,11 @@ class MatplotGraphMaker(DrawMixin, AxisMixin):
         """
         plt.rcParams["font.size"] = self.parameters.font_size
         self.parameters.font_family.apply()
+        # Constrained layout ignores the colorbars set_colorbar appends, so they would overlap.
         return plt.figure(
             dpi=self.parameters.dpi,
             figsize=self.parameters.figsize,
+            layout="tight" if self.parameters.is_auto_layout_enabled else None,
         )
 
     def _create_axes_grid(self) -> SubplotAxesGrid:
