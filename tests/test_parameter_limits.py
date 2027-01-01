@@ -104,7 +104,11 @@ LIMITS: list[Limit] = [
     (QuiverParameters, "minlength", 1.0, 0.9),
     (ScatterParameters, "s", 0.0, -0.1),
     (StreamplotParameters, "density", 0.1, 0.0),
+    (StreamplotParameters, "density", (0.1, 0.1), (0.0, 0.1)),
+    (StreamplotParameters, "density", (0.1, 0.1), (0.1, 0.0)),
     (StreamplotParameters, "zorder", 0.0, -0.1),
+    (ViolinplotParameters, "points", 2, 1),
+    (ViolinplotParameters, "bw_method", 0.1, 0.0),
     (ViolinplotParameters, "widths", 0.1, 0.0),
     (ViolinplotParameters, "widths", [0.1, 0.2], [0.1, 0.0]),
 ]
