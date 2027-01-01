@@ -9,7 +9,7 @@
 | Component | Description |
 | --------- | ----------- |
 | [`maker.py`](./maker.py) | `MatplotGraphMaker`, which creates the figure and subplots and finalizes them |
-| [`layout.py`](./layout.py) | `GraphLayout`, the number of subplots and their rows and columns |
+| [`layout.py`](./layout.py) | `GraphLayout`, the number of subplots, their rows and columns, and the axes they share |
 | [`parameter.py`](./parameter.py) | `GraphParameters`, figure-wide font, spacing, DPI and size |
 | [`subparameter.py`](./subparameter.py) | `Subparameters`, the frozen base of parameter dataclasses, with `rebuild` |
 | [`keyword_subparameter.py`](./keyword_subparameter.py) | `KeywordSubparameters`, parameters unpacked into Matplotlib through a typed `to_dict` |

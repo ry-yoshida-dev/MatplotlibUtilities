@@ -4,7 +4,7 @@ import math
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from .utils import TableAxis
+from .utils import AxisSharing, TableAxis
 
 
 @dataclass(frozen=True)
@@ -20,11 +20,19 @@ class GraphLayout:
         The number of columns in the subplots.
     row: int
         The number of rows in the subplots.
+    x_sharing: AxisSharing
+        Which subplots share their x axis. Tick labels of a shared axis are
+        drawn only on the lowest subplot of each column.
+    y_sharing: AxisSharing
+        Which subplots share their y axis. Tick labels of a shared axis are
+        drawn only on the leftmost subplot of each row.
     """
 
     number: int
     column: int
     row: int
+    x_sharing: AxisSharing = AxisSharing.NONE
+    y_sharing: AxisSharing = AxisSharing.NONE
 
     def __post_init__(self) -> None:
         if self.number < 1:
@@ -72,6 +80,8 @@ class GraphLayout:
         number: int,
         axis: TableAxis = TableAxis.COLUMN,
         axis_value: int = 1,
+        x_sharing: AxisSharing = AxisSharing.NONE,
+        y_sharing: AxisSharing = AxisSharing.NONE,
     ) -> GraphLayout:
         """
         Create a layout from the number and axis.
@@ -84,6 +94,10 @@ class GraphLayout:
             The axis to layout on.
         axis_value: int
             The value of the axis.
+        x_sharing: AxisSharing
+            Which subplots share their x axis.
+        y_sharing: AxisSharing
+            Which subplots share their y axis.
 
         Returns
         -------
@@ -93,15 +107,24 @@ class GraphLayout:
         other_axis_value = math.ceil(number / axis_value)
         match axis:
             case TableAxis.COLUMN:
-                return cls(number=number, column=axis_value, row=other_axis_value)
+                column, row = axis_value, other_axis_value
             case TableAxis.ROW:
-                return cls(number=number, column=other_axis_value, row=axis_value)
+                column, row = other_axis_value, axis_value
+        return cls(
+            number=number,
+            column=column,
+            row=row,
+            x_sharing=x_sharing,
+            y_sharing=y_sharing,
+        )
 
     @classmethod
     def from_row_column(
         cls,
         row: int,
         column: int,
+        x_sharing: AxisSharing = AxisSharing.NONE,
+        y_sharing: AxisSharing = AxisSharing.NONE,
     ) -> GraphLayout:
         """
         Create a layout from the row and column.
@@ -112,13 +135,23 @@ class GraphLayout:
             The number of rows in the subplots.
         column: int
             The number of columns in the subplots.
+        x_sharing: AxisSharing
+            Which subplots share their x axis.
+        y_sharing: AxisSharing
+            Which subplots share their y axis.
 
         Returns
         -------
         Layout:
             The layout of matplotlib graphs.
         """
-        return cls(number=row * column, column=column, row=row)
+        return cls(
+            number=row * column,
+            column=column,
+            row=row,
+            x_sharing=x_sharing,
+            y_sharing=y_sharing,
+        )
 
     def from_row_column_to_number(
         self,

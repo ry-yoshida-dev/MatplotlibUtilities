@@ -12,6 +12,7 @@ Enums, color types and subplot indices that parameters and maker methods take. E
 | [`index/`](./index/README.md) | `SubplotIndex` and `RowColumnIndex`, which address a subplot |
 | [`table_axis.py`](./table_axis.py) | `TableAxis`, rows or columns when building a `GraphLayout` |
 | [`axis_scale.py`](./axis_scale.py) | `AxisScale`, how `set_scale` maps values to positions |
+| [`axis_sharing.py`](./axis_sharing.py) | `AxisSharing`, which subplots of a `GraphLayout` share an axis |
 | [`grid.py`](./grid.py) | `GridWhich` and `GridAxis`, which grid lines `set_grid` affects |
 | [`color/`](./color/README.md) | `ColorMap` and the color types parameters take |
 | [`colorbar/`](./colorbar/README.md) | Colorbar extension and spacing |

@@ -3,6 +3,7 @@ from .arrow_shape import ArrowShape
 from .arrow_style import ArrowStyle
 from .aspect import Aspect
 from .axis_scale import AxisScale
+from .axis_sharing import AxisSharing
 from .bandwidth_method import BandwidthMethod
 from .bar_align import BarAlign
 from .cap_style import CapStyle
@@ -48,6 +49,7 @@ from .vertical_alignment import VerticalAlignment
 __all__ = [
     "GraphAxis",
     "AxisScale",
+    "AxisSharing",
     "GridAxis",
     "GridWhich",
     "Marker",

@@ -77,6 +77,9 @@ class AxisMixin:
         """
         Set how an axis of the subplot maps values to positions.
 
+        On an axis shared through GraphLayout, this changes every subplot that
+        shares it.
+
         Parameters
         ----------
         scale: AxisScale
