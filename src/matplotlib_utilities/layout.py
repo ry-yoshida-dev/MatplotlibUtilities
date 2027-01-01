@@ -93,7 +93,7 @@ class GraphLayout:
         axis: TableAxis
             The axis to layout on.
         axis_value: int
-            The value of the axis.
+            The number of columns or rows along the axis, at least 1.
         x_sharing: AxisSharing
             Which subplots share their x axis.
         y_sharing: AxisSharing
@@ -103,7 +103,14 @@ class GraphLayout:
         -------
         Layout:
             The layout of matplotlib graphs.
+
+        Raises
+        ------
+        ValueError
+            If number or axis_value is below 1.
         """
+        if axis_value < 1:
+            raise ValueError(f"axis_value must be at least 1, got {axis_value}")
         other_axis_value = math.ceil(number / axis_value)
         match axis:
             case TableAxis.COLUMN:

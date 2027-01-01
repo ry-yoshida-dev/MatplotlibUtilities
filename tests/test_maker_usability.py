@@ -42,6 +42,13 @@ def test_from_number_accepts_a_partly_filled_last_row(
     assert (layout.row, layout.column) == (expected_row, expected_column)
 
 
+@pytest.mark.parametrize("axis", list(TableAxis))
+@pytest.mark.parametrize("axis_value", [0, -1])
+def test_from_number_needs_a_row_or_column(axis: TableAxis, axis_value: int) -> None:
+    with pytest.raises(ValueError, match=f"axis_value must be .* got {axis_value}"):
+        _ = GraphLayout.from_number(number=4, axis=axis, axis_value=axis_value)
+
+
 def test_layout_rejects_more_subplots_than_cells() -> None:
     with pytest.raises(ValueError, match="fit in the grid"):
         _ = GraphLayout(number=7, column=3, row=2)
