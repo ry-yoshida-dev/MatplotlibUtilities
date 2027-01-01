@@ -12,7 +12,7 @@ MatplotlibUtilities (`matplotlib_utilities`) wraps common Matplotlib workflows b
 | Proportion | `pie` |
 | Vector field | `arrow`, `quiver`, `streamplot` |
 | Decoration | `legend`, `line`, `annotate`, `span` |
-| Axis | `set_label`, `set_lim`, `set_ticks`, `invert`, `set_title`, `set_grid`, `set_grid_below`, `delete_axis_label` |
+| Axis | `set_label`, `set_lim`, `set_scale`, `set_ticks`, `invert`, `set_title`, `set_grid`, `set_grid_below`, `delete_axis_label` |
 
 ## Installation
 

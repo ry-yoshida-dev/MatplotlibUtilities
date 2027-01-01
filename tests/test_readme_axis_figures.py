@@ -21,6 +21,7 @@ import pytest
 from PIL import Image
 
 from matplotlib_utilities import (
+    AxisScale,
     GraphAxis,
     GraphLayout,
     GraphParameters,
@@ -57,6 +58,7 @@ README_FIGURE_SIZE = (
 FIGURE_PATHS = [
     "set_label.png",
     "set_lim.png",
+    "set_scale.png",
     "set_ticks.png",
     "invert.png",
     "set_title.png",
@@ -122,6 +124,14 @@ class TestUpdateReadmeAxisFigures:
         _base_plot(maker, idx)
         maker.set_lim(lower=-1.0, upper=1.0, index=idx, axis=GraphAxis.Y)
         _ = _save(maker, "set_lim.png")
+
+    def test_set_scale(self) -> None:
+        maker = _maker()
+        idx = _index(maker)
+        x = np.linspace(0, 5, 40)
+        _ = maker.plot(x=x, y=np.exp(x), index=idx)
+        maker.set_scale(scale=AxisScale.LOG, index=idx, axis=GraphAxis.Y)
+        _ = _save(maker, "set_scale.png")
 
     def test_set_ticks(self) -> None:
         maker = _maker()
