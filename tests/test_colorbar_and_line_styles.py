@@ -100,6 +100,17 @@ def test_colorbar_passes_its_options_to_matplotlib(maker: MatplotGraphMaker) -> 
     assert colorbar.ax.get_xlabel() == "value"
 
 
+def test_colorbar_without_a_gap_touches_the_subplot(maker: MatplotGraphMaker) -> None:
+    colorbar = maker.set_colorbar(
+        index=_index(maker),
+        image=_grid_values(),
+        subparams=ColorbarParameters(pad=0.0),
+    )
+    maker.fig.draw_without_rendering()
+    subplot = maker.access_subplot(index=_index(maker)).get_position()
+    assert colorbar.ax.get_position().x0 == pytest.approx(subplot.x1)
+
+
 def test_colorbar_rejects_both_image_and_mappable(maker: MatplotGraphMaker) -> None:
     image = maker.imshow(image=_grid_values(), index=_index(maker))
     with pytest.raises(ValueError, match="cannot both be given"):

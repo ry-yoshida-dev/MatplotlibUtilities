@@ -37,7 +37,7 @@ class ColorbarParameters(
     fraction: float = 0.15
         The size of the colorbar Axes as a fraction of the subplot.
     pad: float | None = None
-        The gap between the subplot and the colorbar, in inches.
+        The gap between the subplot and the colorbar, in inches, from 0 to 1.
         Defaults to 0.05.
     extend: ColorbarExtend = ColorbarExtend.NEITHER
         Make pointed end(s) for out-of-range values.
@@ -94,7 +94,7 @@ class ColorbarParameters(
         super().__post_init__()
         if self.fraction <= 0 or self.fraction > 1:
             raise ValueError("fraction must be between 0 and 1")
-        if self.pad is not None and (self.pad <= 0 or self.pad > 1):
+        if self.pad is not None and (self.pad < 0 or self.pad > 1):
             raise ValueError("pad must be between 0 and 1")
         if (
             self.extendfrac is not None

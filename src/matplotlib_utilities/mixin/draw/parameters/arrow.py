@@ -37,7 +37,8 @@ class ArrowParameters(
     shape: ArrowShape | None
         The shape of the arrow.
     overhang: float | None
-        The overhang of the arrow.
+        How far the back of the head is swept back, as a fraction of its length.
+        0 makes the head a triangle; negative values and values above 1 work too.
     head_starts_at_zero: bool | None
         Whether to start the head at zero.
     fill: bool | None
@@ -89,5 +90,3 @@ class ArrowParameters(
             raise ValueError("head_width must be positive")
         if self.head_length is not None and self.head_length <= 0:
             raise ValueError("head_length must be positive")
-        if self.overhang is not None and self.overhang <= 0:
-            raise ValueError("overhang must be positive")

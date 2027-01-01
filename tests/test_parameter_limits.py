@@ -59,6 +59,7 @@ LIMITS: list[Limit] = [
     (ColorbarParameters, "fraction", 1.0, 1.1),
     (ColorbarParameters, "fraction", 0.1, 0.0),
     (ColorbarParameters, "pad", 1.0, 1.1),
+    (ColorbarParameters, "pad", 0.0, -0.1),
     (ContourParameters, "levels", 1, 0),
     (ContourParameters, "levels", [0.0, 0.1], [0.1, 0.1]),
     (ContourParameters, "linewidths", 0.1, 0.0),

@@ -13,6 +13,7 @@ import pytest
 from matplotlib.colors import LogNorm
 
 from matplotlib_utilities import (
+    ArrowParameters,
     LineParameters,
     MatplotGraphMaker,
     Orientation,
@@ -42,6 +43,26 @@ def test_bars_can_be_labeled_with_their_values() -> None:
     bars = maker.bar(x=np.arange(2.0), height=np.array([1.0, 2.0]))
     labels = maker.access_subplot(index=0).bar_label(bars)
     assert [label.get_text() for label in labels] == ["1", "2"]
+    plt.close(maker.fig)
+
+
+@pytest.mark.parametrize("overhang", [-0.5, 0.0, 0.5, 1.5])
+def test_overhang_moves_the_back_of_the_arrow_head(overhang: float) -> None:
+    maker = MatplotGraphMaker()
+    arrow = maker.arrow(
+        x=0.0,
+        y=0.0,
+        dx=1.0,
+        dy=0.0,
+        subparams=ArrowParameters(
+            width=0.1, head_width=0.3, head_length=0.2, overhang=overhang
+        ),
+    )
+    # The head spans 1.0 to 1.2; its back meets the shaft a part of its length further on.
+    vertices = np.asarray(arrow.get_xy(), dtype=np.float64)
+    is_junction = np.isclose(np.abs(vertices[:, 1]), 0.05) & (vertices[:, 0] > 0.5)
+    np.testing.assert_allclose(vertices[is_junction, 0], 1.0 + 0.2 * overhang)
+    assert np.count_nonzero(is_junction) >= 2
     plt.close(maker.fig)
 
 
