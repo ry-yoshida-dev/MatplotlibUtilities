@@ -186,11 +186,11 @@ def test_imscatter_repeats_a_single_image_at_every_point(
         y=np.array([0.0, 1.0, 2.0]),
         images=[np.zeros((4, 4))],
         index=_index(maker),
-        subparams=ImscatterParameters(zoom=2.0, cmap=ColorMap.GRAY, zorder=3.0),
+        subparams=ImscatterParameters(zoom=2.0, cmap=ColorMap.GRAY, zorder=7.0),
     )
     boxes = _image_boxes(maker)
     assert [box.xy for box in boxes] == [(0.0, 0.0), (5.0, 1.0), (10.0, 2.0)]
-    assert all(box.get_zorder() == pytest.approx(3.0) for box in boxes)
+    assert all(box.get_zorder() == pytest.approx(7.0) for box in boxes)
     x_lower, x_upper = _subplot(maker).get_xlim()
     assert x_lower <= 0.0 and x_upper >= 10.0
 
