@@ -49,7 +49,7 @@ def test_layout_rejects_more_subplots_than_cells() -> None:
 
 def test_drawing_without_index_uses_the_first_subplot() -> None:
     maker = MatplotGraphMaker(layout=GraphLayout.from_row_column(row=1, column=2))
-    maker.plot(x=np.arange(3), y=np.arange(3))
+    _ = maker.plot(x=np.arange(3), y=np.arange(3))
     assert len(maker.ax[0][0].get_lines()) == 1
     assert len(maker.ax[0][1].get_lines()) == 0
     plt.close(maker.fig)

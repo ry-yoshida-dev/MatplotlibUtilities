@@ -128,7 +128,7 @@ def test_pcolormesh_draws_one_cell_per_value(maker: MatplotGraphMaker) -> None:
 
 
 def test_streamplot_colors_by_data(maker: MatplotGraphMaker) -> None:
-    maker.streamplot(
+    _ = maker.streamplot(
         x=np.linspace(-1, 1, 10),
         y=np.linspace(-1, 1, 8),
         u=-GRID_Y,
@@ -146,7 +146,7 @@ def test_streamplot_rejects_color_values_with_a_fixed_color(
     with pytest.raises(
         ValueError, match="color_values cannot be combined with a fixed color"
     ):
-        maker.streamplot(
+        _ = maker.streamplot(
             x=np.linspace(-1, 1, 10),
             y=np.linspace(-1, 1, 8),
             u=-GRID_Y,
@@ -161,7 +161,7 @@ def test_streamplot_rejects_mismatched_components(maker: MatplotGraphMaker) -> N
     with pytest.raises(
         ValueError, match="u and v must be 2-D arrays of the same shape"
     ):
-        maker.streamplot(
+        _ = maker.streamplot(
             x=np.linspace(-1, 1, 10),
             y=np.linspace(-1, 1, 8),
             u=GRID_X,
@@ -233,7 +233,7 @@ def test_span_shades_the_selected_range(
     expected_x: tuple[float, float],
     expected_y: tuple[float, float],
 ) -> None:
-    maker.span(
+    _ = maker.span(
         start=2.0,
         end=4.0,
         orientation=orientation,
@@ -250,7 +250,7 @@ def test_span_shades_the_selected_range(
 
 def test_span_rejects_an_empty_range(maker: MatplotGraphMaker) -> None:
     with pytest.raises(ValueError, match="start must be less than end"):
-        maker.span(
+        _ = maker.span(
             start=1.0, end=1.0, orientation=Orientation.VERTICAL, index=_index(maker)
         )
 

@@ -89,7 +89,7 @@ def _save(maker: MatplotGraphMaker, rel_path: str) -> Path:
 
 def _base_plot(maker: MatplotGraphMaker, idx: SubplotIndex) -> None:
     x = np.linspace(0, 2 * np.pi, 40)
-    maker.plot(x=x, y=np.sin(x), index=idx)
+    _ = maker.plot(x=x, y=np.sin(x), index=idx)
 
 
 @pytest.mark.parametrize("rel_path", FIGURE_PATHS)

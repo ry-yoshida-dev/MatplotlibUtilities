@@ -6,7 +6,9 @@ from collections.abc import Sequence
 
 import numpy as np
 from array_type import NumericArray
-from matplotlib.collections import PathCollection
+from matplotlib.collections import PathCollection, PolyCollection
+from matplotlib.container import BarContainer, ErrorbarContainer
+from matplotlib.lines import Line2D
 from numpy.typing import NDArray
 
 from ....protocols import MakerCanvas
@@ -33,7 +35,7 @@ class SeriesDrawMixin:
         y: NumericArray,
         index: SubplotIndex = 0,
         subparams: PlotParameters = PlotParameters(),
-    ) -> None:
+    ) -> list[Line2D]:
         """
         Plot the data on the subplot.
 
@@ -47,9 +49,14 @@ class SeriesDrawMixin:
             The index of the subplot.
         subparams: PlotParameters
             The subparameters for the plot.
+
+        Returns
+        -------
+        list[Line2D]
+            The drawn lines, one per column when y is 2-D.
         """
         subplot = self.access_subplot(index=index)
-        _ = subplot.plot(x, y, **subparams.to_dict)
+        return subplot.plot(x, y, **subparams.to_dict)
 
     def scatter(
         self: MakerCanvas,
@@ -87,7 +94,7 @@ class SeriesDrawMixin:
         height: NumericArray,
         index: SubplotIndex = 0,
         subparams: BarParameters = BarParameters(),
-    ) -> None:
+    ) -> BarContainer:
         """
         Draw a bar plot on the subplot.
 
@@ -102,6 +109,11 @@ class SeriesDrawMixin:
         subparams: BarParameters
             The subparameters for the bar plot.
 
+        Returns
+        -------
+        BarContainer
+            The drawn bars, which Axes.bar_label accepts to write the values on them.
+
         Raises
         ------
         ValueError
@@ -112,7 +124,7 @@ class SeriesDrawMixin:
         if isinstance(subparams.bottom, np.ndarray) and subparams.bottom.ndim > 0:
             ArgumentValidator.require_equal_length("x", x, "bottom", subparams.bottom)
         subplot = self.access_subplot(index=index)
-        _ = subplot.bar(x, height, **subparams.to_dict)
+        return subplot.bar(x, height, **subparams.to_dict)
 
     def barh(
         self: MakerCanvas,
@@ -120,7 +132,7 @@ class SeriesDrawMixin:
         width: NumericArray,
         index: SubplotIndex = 0,
         subparams: BarhParameters = BarhParameters(),
-    ) -> None:
+    ) -> BarContainer:
         """
         Draw a horizontal bar plot on the subplot.
 
@@ -139,6 +151,11 @@ class SeriesDrawMixin:
         subparams: BarhParameters
             The subparameters for the horizontal bar plot.
 
+        Returns
+        -------
+        BarContainer
+            The drawn bars, which Axes.bar_label accepts to write the values on them.
+
         Raises
         ------
         ValueError
@@ -149,7 +166,7 @@ class SeriesDrawMixin:
         if isinstance(subparams.left, np.ndarray) and subparams.left.ndim > 0:
             ArgumentValidator.require_equal_length("y", y, "left", subparams.left)
         subplot = self.access_subplot(index=index)
-        _ = subplot.barh(y, width, **subparams.to_dict)
+        return subplot.barh(y, width, **subparams.to_dict)
 
     def step(
         self: MakerCanvas,
@@ -157,7 +174,7 @@ class SeriesDrawMixin:
         y: NumericArray,
         index: SubplotIndex = 0,
         subparams: StepParameters = StepParameters(),
-    ) -> None:
+    ) -> list[Line2D]:
         """
         Draw a step plot on the subplot.
 
@@ -175,6 +192,11 @@ class SeriesDrawMixin:
         subparams: StepParameters
             The subparameters for the step plot.
 
+        Returns
+        -------
+        list[Line2D]
+            The drawn lines, one per column when y is 2-D.
+
         Raises
         ------
         ValueError
@@ -182,7 +204,7 @@ class SeriesDrawMixin:
         """
         ArgumentValidator.require_equal_length("x", x, "y", y)
         subplot = self.access_subplot(index=index)
-        _ = subplot.step(x, y, **subparams.to_dict)
+        return subplot.step(x, y, **subparams.to_dict)
 
     def errorbar(
         self: MakerCanvas,
@@ -192,7 +214,7 @@ class SeriesDrawMixin:
         yerr: NumericArray | float | None = None,
         xerr: NumericArray | float | None = None,
         subparams: ErrorbarParameters = ErrorbarParameters(),
-    ) -> None:
+    ) -> ErrorbarContainer:
         """
         Plot the data with error bars on the subplot.
 
@@ -211,6 +233,11 @@ class SeriesDrawMixin:
             The horizontal error, in the same forms as yerr.
         subparams: ErrorbarParameters
             The subparameters for the error bar plot.
+
+        Returns
+        -------
+        ErrorbarContainer
+            The drawn data line, caps and error bars.
 
         Raises
         ------
@@ -233,7 +260,7 @@ class SeriesDrawMixin:
             if np.any(error_values < 0):
                 raise ValueError(f"{name} must be non-negative")
         subplot = self.access_subplot(index=index)
-        _ = subplot.errorbar(x, y, yerr=yerr, xerr=xerr, **subparams.to_dict)
+        return subplot.errorbar(x, y, yerr=yerr, xerr=xerr, **subparams.to_dict)
 
     def fill_between(
         self: MakerCanvas,
@@ -243,7 +270,7 @@ class SeriesDrawMixin:
         y2: NumericArray | float = 0.0,
         where: NDArray[np.bool_] | None = None,
         subparams: FillBetweenParameters = FillBetweenParameters(),
-    ) -> None:
+    ) -> PolyCollection:
         """
         Fill the area between two curves on the subplot.
 
@@ -263,6 +290,11 @@ class SeriesDrawMixin:
             Fill only where this mask is True.
         subparams: FillBetweenParameters
             The subparameters for the filled area.
+
+        Returns
+        -------
+        PolyCollection
+            The filled area.
 
         Raises
         ------
@@ -286,7 +318,7 @@ class SeriesDrawMixin:
                     f"{name} must hold one entry per x value, given {len(np.asarray(values))} for {len(x)}"
                 )
         subplot = self.access_subplot(index=index)
-        _ = subplot.fill_between(x, y1, y2, where=where, **subparams.to_dict)
+        return subplot.fill_between(x, y1, y2, where=where, **subparams.to_dict)
 
     def stackplot(
         self: MakerCanvas,
@@ -295,7 +327,7 @@ class SeriesDrawMixin:
         index: SubplotIndex = 0,
         labels: Sequence[str] | None = None,
         subparams: StackplotParameters = StackplotParameters(),
-    ) -> None:
+    ) -> list[PolyCollection]:
         """
         Draw a stacked area plot on the subplot.
 
@@ -314,6 +346,11 @@ class SeriesDrawMixin:
             One legend label per series.
         subparams: StackplotParameters
             The subparameters for the stacked area plot.
+
+        Returns
+        -------
+        list[PolyCollection]
+            The filled areas, one per series from the bottom layer up.
 
         Raises
         ------
@@ -338,6 +375,6 @@ class SeriesDrawMixin:
                     f"{name} must hold one entry per series, given {len(entries)} for {len(ys)} series"
                 )
         subplot = self.access_subplot(index=index)
-        _ = subplot.stackplot(
+        return subplot.stackplot(
             x, *ys, labels=() if labels is None else labels, **subparams.to_dict
         )

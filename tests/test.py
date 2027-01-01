@@ -51,7 +51,7 @@ def build_demo_graph_maker() -> MatplotGraphMaker:
         y=y1,
         subparams=ScatterParameters(s=sizes),
     )
-    graph_maker.annotate(
+    _ = graph_maker.annotate(
         text="mean",
         xy=(float(np.mean(x1)), float(np.mean(y1))),
         index=index,
@@ -67,18 +67,18 @@ def build_demo_graph_maker() -> MatplotGraphMaker:
         axis=GraphAxis.X,
     )
     index = graph_maker.get_subplot_index_from_number(number=1)
-    graph_maker.plot(
+    _ = graph_maker.plot(
         index=index,
         x=x1,
         y=y1,
     )
-    graph_maker.line(
+    _ = graph_maker.line(
         value=0.5,
         orientation=Orientation.VERTICAL,
         index=graph_maker.get_subplot_index_from_number(number=1),
         subparams=LineParameters(color="red"),
     )
-    graph_maker.line(
+    _ = graph_maker.line(
         value=0.0,
         orientation=Orientation.HORIZONTAL,
         index=graph_maker.get_subplot_index_from_number(number=1),
@@ -119,7 +119,7 @@ def test_graph_maker_quiver_smoke(tmp_path: Path) -> None:
     xx, yy = np.meshgrid(x, y)
     u = -xx
     v = -yy
-    maker.quiver(
+    _ = maker.quiver(
         u=u,
         v=v,
         x=xx,

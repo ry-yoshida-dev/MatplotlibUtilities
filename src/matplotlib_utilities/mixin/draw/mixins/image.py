@@ -42,7 +42,7 @@ class ImageDrawMixin:
         Add a colorbar next to a subplot.
 
         Pass the mappable returned by a draw call (imshow, contourf,
-        pcolormesh, hexbin, hist2d, scatter) so the colorbar shares its
+        pcolormesh, hexbin, hist2d, scatter, quiver) so the colorbar shares its
         colormap, normalization and levels. Pass image instead to build a
         standalone scale from the data range and the cmap, vmin and vmax of
         subparams.

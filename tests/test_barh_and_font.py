@@ -54,7 +54,7 @@ def _bars(maker: MatplotGraphMaker, index: SubplotIndex) -> list[Rectangle]:
 def test_barh_draws_one_bar_per_value() -> None:
     maker = _maker()
     index = maker.get_subplot_index_from_number(number=0)
-    maker.barh(y=np.arange(3), width=np.array([1.0, 2.0, 3.0]), index=index)
+    _ = maker.barh(y=np.arange(3), width=np.array([1.0, 2.0, 3.0]), index=index)
     assert len(maker.access_subplot(index=index).patches) == 3
     _close(maker)
 
@@ -62,7 +62,7 @@ def test_barh_draws_one_bar_per_value() -> None:
 def test_barh_bars_run_along_the_x_axis() -> None:
     maker = _maker()
     index = maker.get_subplot_index_from_number(number=0)
-    maker.barh(y=np.arange(2), width=np.array([4.0, 8.0]), index=index)
+    _ = maker.barh(y=np.arange(2), width=np.array([4.0, 8.0]), index=index)
     widths = [patch.get_width() for patch in _bars(maker, index)]
     assert widths == [4.0, 8.0]
     _close(maker)
@@ -71,7 +71,7 @@ def test_barh_bars_run_along_the_x_axis() -> None:
 def test_barh_applies_its_subparameters() -> None:
     maker = _maker()
     index = maker.get_subplot_index_from_number(number=0)
-    maker.barh(
+    _ = maker.barh(
         y=np.arange(2),
         width=np.array([1.0, 2.0]),
         index=index,
@@ -86,7 +86,7 @@ def test_barh_rejects_mismatched_lengths() -> None:
     maker = _maker()
     index = maker.get_subplot_index_from_number(number=0)
     with pytest.raises(ValueError, match="same number of entries"):
-        maker.barh(y=np.arange(3), width=np.array([1.0, 2.0]), index=index)
+        _ = maker.barh(y=np.arange(3), width=np.array([1.0, 2.0]), index=index)
     _close(maker)
 
 
@@ -141,7 +141,7 @@ def test_the_japanese_family_registers_a_font_holding_japanese_glyphs() -> None:
 def test_japanese_labels_are_drawn_rather_than_dropped() -> None:
     maker = _maker(font_family=FontFamily.JAPANESE)
     index = maker.get_subplot_index_from_number(number=0)
-    maker.barh(y=np.arange(3), width=np.array([3.0, 2.0, 1.0]), index=index)
+    _ = maker.barh(y=np.arange(3), width=np.array([3.0, 2.0, 1.0]), index=index)
     maker.set_ticks(
         positions=[0.0, 1.0, 2.0], index=index, axis=GraphAxis.Y, labels=JAPANESE_LABELS
     )

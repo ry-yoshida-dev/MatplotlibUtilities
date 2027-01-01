@@ -64,6 +64,8 @@ maker.legend(index=1, subparams=LegendParameters(edgecolor="black"))
 maker.finalize()
 ```
 
+Drawing methods such as `plot` and `bar` return the Matplotlib artists they draw, for anything the wrappers do not cover.
+
 Draw Japanese labels with a bundled font:
 
 ```python
