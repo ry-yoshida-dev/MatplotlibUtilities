@@ -12,7 +12,7 @@ MatplotlibUtilities (`matplotlib_utilities`) wraps common Matplotlib workflows b
 | Proportion | `pie` |
 | Vector field | `arrow`, `quiver`, `streamplot` |
 | Decoration | `legend`, `line`, `annotate`, `span` |
-| Axis | `set_label`, `set_lim`, `set_ticks`, `invert`, `set_title`, `set_grid`, `set_grid_below`, `delete_axis_label` |
+| Axis | `set_label`, `set_lim`, `set_scale`, `set_ticks`, `invert`, `set_title`, `set_grid`, `set_grid_below`, `delete_axis_label` |
 
 ## Installation
 
@@ -63,6 +63,24 @@ maker.scatter(
 maker.legend(index=1, subparams=LegendParameters(edgecolor="black"))
 maker.finalize()
 ```
+
+Share axes between subplots, use a log scale, and let the spacing fit the labels:
+
+```python
+from matplotlib_utilities import AxisScale, AxisSharing
+
+maker = MatplotGraphMaker(
+    layout=GraphLayout.from_row_column(row=1, column=2, y_sharing=AxisSharing.ALL),
+    parameters=GraphParameters(is_auto_layout_enabled=True),
+)
+maker.plot(x=x, y=np.exp(x), index=0)
+bars = maker.bar(x=np.arange(3), height=np.array([1, 2, 3]), index=1)
+maker.set_scale(scale=AxisScale.LOG, axis=GraphAxis.Y)
+maker.access_subplot(index=1).bar_label(bars)
+maker.finalize()
+```
+
+Drawing methods such as `plot` and `bar` return the Matplotlib artists they draw, for anything the wrappers do not cover.
 
 Draw Japanese labels with a bundled font:
 

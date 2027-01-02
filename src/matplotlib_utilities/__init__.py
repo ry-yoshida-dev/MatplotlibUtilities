@@ -67,6 +67,8 @@ from .subparameter import Subparameters
 from .types import SubplotAxesGrid
 from .utils import (
     ArrowStyle,
+    AxisScale,
+    AxisSharing,
     BarAlign,
     CapStyle,
     ColorMap,
@@ -105,6 +107,8 @@ __all__ = [
     "RowColumnIndex",
     "SubplotIndex",
     "GraphAxis",
+    "AxisScale",
+    "AxisSharing",
     "Subparameters",
     "KeywordSubparameters",
     "KeywordEnum",

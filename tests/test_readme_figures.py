@@ -173,7 +173,9 @@ class TestUpdateReadmeFigures:
     def test_plot(self) -> None:
         maker = _maker()
         x = np.linspace(0, 2 * np.pi, 50)
-        maker.plot(x=x, y=np.sin(x), index=_index(maker), subparams=PlotParameters())
+        _ = maker.plot(
+            x=x, y=np.sin(x), index=_index(maker), subparams=PlotParameters()
+        )
         _ = _save(maker, "series/plot.png")
 
     def test_scatter(self) -> None:
@@ -191,7 +193,7 @@ class TestUpdateReadmeFigures:
 
     def test_bar(self) -> None:
         maker = _maker()
-        maker.bar(
+        _ = maker.bar(
             x=np.arange(4.0),
             height=np.array([3.0, 5.0, 2.0, 4.0]),
             index=_index(maker),
@@ -201,7 +203,7 @@ class TestUpdateReadmeFigures:
 
     def test_barh(self) -> None:
         maker = _maker()
-        maker.barh(
+        _ = maker.barh(
             y=np.arange(4.0),
             width=np.array([3.0, 5.0, 2.0, 4.0]),
             index=_index(maker),
@@ -229,7 +231,7 @@ class TestUpdateReadmeFigures:
         x = np.linspace(-2, 2, 5)
         y = np.linspace(-2, 2, 5)
         xx, yy = np.meshgrid(x, y)
-        maker.quiver(
+        _ = maker.quiver(
             u=-xx,
             v=-yy,
             x=xx,
@@ -241,7 +243,7 @@ class TestUpdateReadmeFigures:
 
     def test_arrow(self) -> None:
         maker = _maker()
-        maker.arrow(
+        _ = maker.arrow(
             x=0.0,
             y=0.0,
             dx=0.8,
@@ -255,17 +257,17 @@ class TestUpdateReadmeFigures:
         maker = _maker()
         x = np.linspace(0, 1, 20)
         idx = _index(maker)
-        maker.plot(x=x, y=x, index=idx, subparams=PlotParameters(label="a"))
-        maker.plot(x=x, y=1 - x, index=idx, subparams=PlotParameters(label="b"))
-        maker.legend(index=idx)
+        _ = maker.plot(x=x, y=x, index=idx, subparams=PlotParameters(label="a"))
+        _ = maker.plot(x=x, y=1 - x, index=idx, subparams=PlotParameters(label="b"))
+        _ = maker.legend(index=idx)
         _ = _save(maker, "misc/legend.png")
 
     def test_line(self) -> None:
         maker = _maker()
         x = np.linspace(-1, 1, 30)
         idx = _index(maker)
-        maker.plot(x=x, y=x**2, index=idx)
-        maker.line(
+        _ = maker.plot(x=x, y=x**2, index=idx)
+        _ = maker.line(
             value=0.0,
             orientation=Orientation.VERTICAL,
             index=idx,
@@ -280,7 +282,7 @@ class TestUpdateReadmeFigures:
         y = rng.standard_normal(30)
         idx = _index(maker)
         _ = maker.scatter(x=x, y=y, index=idx)
-        maker.annotate(
+        _ = maker.annotate(
             text="mean",
             xy=(float(np.mean(x)), float(np.mean(y))),
             index=idx,
@@ -293,8 +295,8 @@ class TestUpdateReadmeFigures:
         maker = _maker()
         x = np.linspace(0, 10, 100)
         idx = _index(maker)
-        maker.plot(x=x, y=np.sin(x), index=idx)
-        maker.span(
+        _ = maker.plot(x=x, y=np.sin(x), index=idx)
+        _ = maker.span(
             start=3.0,
             end=5.0,
             orientation=Orientation.VERTICAL,
@@ -305,7 +307,7 @@ class TestUpdateReadmeFigures:
 
     def test_step(self) -> None:
         maker = _maker()
-        maker.step(
+        _ = maker.step(
             x=np.arange(8.0),
             y=np.array([1.0, 3.0, 2.0, 4.0, 4.0, 1.0, 2.0, 3.0]),
             index=_index(maker),
@@ -316,7 +318,7 @@ class TestUpdateReadmeFigures:
     def test_errorbar(self) -> None:
         maker = _maker()
         x = np.arange(6.0)
-        maker.errorbar(
+        _ = maker.errorbar(
             x=x,
             y=np.sqrt(x),
             yerr=np.full(6, 0.3),
@@ -329,20 +331,20 @@ class TestUpdateReadmeFigures:
         maker = _maker()
         x = np.linspace(0, 2 * np.pi, 50)
         idx = _index(maker)
-        maker.fill_between(
+        _ = maker.fill_between(
             x=x,
             y1=np.sin(x) - 0.3,
             y2=np.sin(x) + 0.3,
             index=idx,
             subparams=FillBetweenParameters(alpha=0.3),
         )
-        maker.plot(x=x, y=np.sin(x), index=idx)
+        _ = maker.plot(x=x, y=np.sin(x), index=idx)
         _ = _save(maker, "series/fill_between.png")
 
     def test_stackplot(self) -> None:
         maker = _maker()
         x = np.arange(6.0)
-        maker.stackplot(
+        _ = maker.stackplot(
             x=x,
             ys=[
                 np.array([1.0, 2.0, 2.0, 3.0, 3.0, 4.0]),
@@ -467,7 +469,7 @@ class TestUpdateReadmeFigures:
         x = np.linspace(-2, 2, 30)
         y = np.linspace(-2, 2, 30)
         xx, yy = np.meshgrid(x, y)
-        maker.streamplot(
+        _ = maker.streamplot(
             x=x,
             y=y,
             u=-yy,

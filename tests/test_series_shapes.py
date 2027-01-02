@@ -46,7 +46,7 @@ def _subplot(maker: MatplotGraphMaker) -> Axes:
 
 
 def test_step_sets_the_drawstyle_from_where(maker: MatplotGraphMaker) -> None:
-    maker.step(
+    _ = maker.step(
         x=np.arange(3.0),
         y=np.arange(3.0),
         index=_index(maker),
@@ -59,7 +59,7 @@ def test_step_rejects_mismatched_data(maker: MatplotGraphMaker) -> None:
     with pytest.raises(
         ValueError, match="x and y must hold the same number of entries"
     ):
-        maker.step(x=np.arange(3.0), y=np.arange(2.0), index=_index(maker))
+        _ = maker.step(x=np.arange(3.0), y=np.arange(2.0), index=_index(maker))
 
 
 def test_step_parameters_have_no_drawstyle() -> None:
@@ -69,7 +69,7 @@ def test_step_parameters_have_no_drawstyle() -> None:
 
 
 def test_errorbar_draws_one_bar_per_point(maker: MatplotGraphMaker) -> None:
-    maker.errorbar(
+    _ = maker.errorbar(
         x=np.arange(4.0),
         y=np.arange(4.0),
         yerr=np.full(4, 0.5),
@@ -81,7 +81,7 @@ def test_errorbar_draws_one_bar_per_point(maker: MatplotGraphMaker) -> None:
 
 
 def test_errorbar_accepts_asymmetric_errors(maker: MatplotGraphMaker) -> None:
-    maker.errorbar(
+    _ = maker.errorbar(
         x=np.arange(3.0),
         y=np.zeros(3),
         yerr=np.array([[0.1, 0.2, 0.3], [1.0, 1.0, 1.0]]),
@@ -108,13 +108,13 @@ def test_errorbar_rejects_invalid_errors(
     message: str,
 ) -> None:
     with pytest.raises(ValueError, match=message):
-        maker.errorbar(
+        _ = maker.errorbar(
             x=np.arange(3.0), y=np.arange(3.0), yerr=yerr, index=_index(maker)
         )
 
 
 def test_fill_between_fills_the_band(maker: MatplotGraphMaker) -> None:
-    maker.fill_between(
+    _ = maker.fill_between(
         x=np.arange(3.0),
         y1=np.zeros(3),
         y2=np.ones(3),
@@ -132,7 +132,7 @@ def test_fill_between_rejects_a_mask_of_the_wrong_length(
     maker: MatplotGraphMaker,
 ) -> None:
     with pytest.raises(ValueError, match="where must hold one entry per x value"):
-        maker.fill_between(
+        _ = maker.fill_between(
             x=np.arange(3.0),
             y1=np.zeros(3),
             where=np.array([True, False]),
@@ -141,7 +141,7 @@ def test_fill_between_rejects_a_mask_of_the_wrong_length(
 
 
 def test_stackplot_stacks_each_layer_on_the_previous(maker: MatplotGraphMaker) -> None:
-    maker.stackplot(
+    _ = maker.stackplot(
         x=np.arange(3.0),
         ys=[np.ones(3), np.full(3, 2.0)],
         index=_index(maker),
@@ -171,7 +171,7 @@ def test_stackplot_rejects_invalid_series(
     message: str,
 ) -> None:
     with pytest.raises(ValueError, match=message):
-        maker.stackplot(x=np.arange(3.0), ys=ys, index=_index(maker), labels=labels)
+        _ = maker.stackplot(x=np.arange(3.0), ys=ys, index=_index(maker), labels=labels)
 
 
 @pytest.mark.parametrize(

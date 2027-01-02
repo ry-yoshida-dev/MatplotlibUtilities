@@ -17,6 +17,7 @@ from matplotlib.offsetbox import AnnotationBbox
 from matplotlib_utilities import (
     ColorbarExtend,
     ColorbarParameters,
+    ColorbarSpacing,
     ColorMap,
     ContourfParameters,
     ContourParameters,
@@ -99,6 +100,17 @@ def test_colorbar_passes_its_options_to_matplotlib(maker: MatplotGraphMaker) -> 
     assert colorbar.ax.get_xlabel() == "value"
 
 
+def test_colorbar_without_a_gap_touches_the_subplot(maker: MatplotGraphMaker) -> None:
+    colorbar = maker.set_colorbar(
+        index=_index(maker),
+        image=_grid_values(),
+        subparams=ColorbarParameters(pad=0.0),
+    )
+    maker.fig.draw_without_rendering()
+    subplot = maker.access_subplot(index=_index(maker)).get_position()
+    assert colorbar.ax.get_position().x0 == pytest.approx(subplot.x1)
+
+
 def test_colorbar_rejects_both_image_and_mappable(maker: MatplotGraphMaker) -> None:
     image = maker.imshow(image=_grid_values(), index=_index(maker))
     with pytest.raises(ValueError, match="cannot both be given"):
@@ -170,3 +182,62 @@ def test_imscatter_draws_a_frame_when_requested(maker: MatplotGraphMaker) -> Non
     image_box = maker.access_subplot(index=_index(maker)).artists[0]
     assert isinstance(image_box, AnnotationBbox)
     assert image_box.patch.get_visible()
+
+
+def test_every_colorbar_option_reaches_matplotlib(maker: MatplotGraphMaker) -> None:
+    colorbar = maker.set_colorbar(
+        subparams=ColorbarParameters(
+            vmin=0.0,
+            vmax=4.0,
+            extend=ColorbarExtend.MAX,
+            extendfrac=0.2,
+            extendrect=True,
+            format="%.2f",
+            boundaries=[0.0, 1.0, 4.0],
+            values=[0.5, 2.5],
+            spacing=ColorbarSpacing.PROPORTIONAL,
+            drawedges=True,
+            alpha=0.5,
+            zorder=7.0,
+        )
+    )
+    assert colorbar.boundaries == [0.0, 1.0, 4.0]
+    assert colorbar.values == [0.5, 2.5]
+    assert colorbar.spacing == "proportional"
+    assert colorbar.extend == "max"
+    assert (colorbar.extendfrac, colorbar.extendrect) == (0.2, True)
+    assert colorbar.drawedges is True
+    assert colorbar.alpha == 0.5
+    assert colorbar.ax.get_zorder() == 7.0
+    assert colorbar.formatter(1.0) == "1.00"
+
+
+def test_a_colorbar_has_no_edges_between_colors_by_default(
+    maker: MatplotGraphMaker,
+) -> None:
+    colorbar = maker.set_colorbar(subparams=ColorbarParameters(vmin=0.0, vmax=1.0))
+    assert colorbar.drawedges is False
+
+
+@pytest.mark.parametrize(
+    ("vmin", "vmax", "expected"),
+    [(None, None, (1.0, 5.0)), (0.0, None, (0.0, 5.0)), (None, 9.0, (1.0, 9.0))],
+)
+def test_a_colorbar_takes_missing_limits_from_the_image(
+    vmin: float | None, vmax: float | None, expected: tuple[float, float]
+) -> None:
+    mappable = ColorbarParameters(vmin=vmin, vmax=vmax).create_scalar_mappable(
+        np.array([[1.0, 2.0], [3.0, 5.0]])
+    )
+    assert mappable.get_clim() == expected
+
+
+def test_a_colorbar_needs_limits_or_an_image(maker: MatplotGraphMaker) -> None:
+    with pytest.raises(ValueError, match="image must be provided"):
+        _ = maker.set_colorbar(subparams=ColorbarParameters(vmin=0.0))
+
+
+def test_a_reversed_color_map_starts_with_the_last_color() -> None:
+    plain = ColorMap.VIRIDIS.colormap_object
+    assert ColorMap.VIRIDIS.reversed_object(0.0) == plain(1.0)
+    assert not ColorMap.VIRIDIS.is_reversed()

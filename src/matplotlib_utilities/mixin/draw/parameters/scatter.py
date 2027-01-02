@@ -8,12 +8,12 @@ from ....keyword_subparameter import KeywordSubparameters
 from ....utils import Marker
 from ....utils.color import MplColor, ScatterColorArg
 from ..keyword_arguments import ScatterKeywordArguments
-from .base import ArtistParameters, CmapParameters, LabelParameters
+from .base import ArtistParameters, LabelParameters, NormParameters
 
 
 @dataclass(frozen=True)
 class ScatterParameters(
-    CmapParameters,
+    NormParameters,
     LabelParameters,
     ArtistParameters,
     KeywordSubparameters[ScatterKeywordArguments],
@@ -37,6 +37,10 @@ class ScatterParameters(
         face color and "none" draws no edge.
     plotnonfinite: bool
         Whether to draw points with non-finite c values.
+    # inherited from NormParameters
+    norm: Normalize | None
+        The normalization applied before colormap mapping when `c` contains
+        numeric values, for example a LogNorm.
     # inherited from CmapParameters
     cmap: ColorMap | None
         The colormap name used when `c` contains numeric values.

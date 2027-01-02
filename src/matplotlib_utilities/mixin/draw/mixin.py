@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+from matplotlib.legend import Legend
+from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
+from matplotlib.text import Annotation
+
 from ...protocols import MakerCanvas
 from ...utils import SubplotIndex
 from .mixins import (
@@ -39,7 +44,7 @@ class DrawMixin(
         self: MakerCanvas,
         index: SubplotIndex = 0,
         subparams: LegendParameters = LegendParameters(),
-    ) -> None:
+    ) -> Legend:
         """
         Place a legend on the subplot.
 
@@ -49,9 +54,14 @@ class DrawMixin(
             The index of the subplot.
         subparams: LegendParameters
             The subparameters for the legend.
+
+        Returns
+        -------
+        Legend
+            The placed legend.
         """
         subplot = self.access_subplot(index=index)
-        _ = subplot.legend(**subparams.to_dict)
+        return subplot.legend(**subparams.to_dict)
 
     def line(
         self: MakerCanvas,
@@ -59,7 +69,7 @@ class DrawMixin(
         orientation: Orientation,
         index: SubplotIndex = 0,
         subparams: LineParameters = LineParameters(),
-    ) -> None:
+    ) -> Line2D:
         """
         Draw a line on the subplot.
 
@@ -73,13 +83,18 @@ class DrawMixin(
             The index of the subplot.
         subparams: LineParameters
             The subparameters for line styling.
+
+        Returns
+        -------
+        Line2D
+            The drawn line.
         """
         subplot = self.access_subplot(index=index)
         match orientation:
             case Orientation.VERTICAL:
-                _ = subplot.axvline(x=value, **subparams.to_dict)
+                return subplot.axvline(x=value, **subparams.to_dict)
             case Orientation.HORIZONTAL:
-                _ = subplot.axhline(y=value, **subparams.to_dict)
+                return subplot.axhline(y=value, **subparams.to_dict)
 
     def annotate(
         self: MakerCanvas,
@@ -88,7 +103,7 @@ class DrawMixin(
         index: SubplotIndex = 0,
         xytext: tuple[float, float] | None = None,
         subparams: AnnotateParameters = AnnotateParameters(),
-    ) -> None:
+    ) -> Annotation:
         """
         Annotate a point on the subplot with text.
 
@@ -104,9 +119,14 @@ class DrawMixin(
             If set, (x, y) where the text is drawn.
         subparams
             Coordinate systems, arrow properties, clipping, and text styling.
+
+        Returns
+        -------
+        Annotation
+            The drawn annotation.
         """
         subplot = self.access_subplot(index=index)
-        _ = subplot.annotate(text, xy, xytext=xytext, **subparams.to_dict)
+        return subplot.annotate(text, xy, xytext=xytext, **subparams.to_dict)
 
     def span(
         self: MakerCanvas,
@@ -115,7 +135,7 @@ class DrawMixin(
         orientation: Orientation,
         index: SubplotIndex = 0,
         subparams: SpanParameters = SpanParameters(),
-    ) -> None:
+    ) -> Rectangle:
         """
         Shade a band that spans the whole subplot.
 
@@ -136,6 +156,11 @@ class DrawMixin(
         subparams: SpanParameters
             The subparameters for the band.
 
+        Returns
+        -------
+        Rectangle
+            The shaded band.
+
         Raises
         ------
         ValueError
@@ -146,6 +171,6 @@ class DrawMixin(
         subplot = self.access_subplot(index=index)
         match orientation:
             case Orientation.VERTICAL:
-                _ = subplot.axvspan(start, end, **subparams.to_dict)
+                return subplot.axvspan(start, end, **subparams.to_dict)
             case Orientation.HORIZONTAL:
-                _ = subplot.axhspan(start, end, **subparams.to_dict)
+                return subplot.axhspan(start, end, **subparams.to_dict)

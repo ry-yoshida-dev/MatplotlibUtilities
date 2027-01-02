@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 from ...graph_axis import GraphAxis
 from ...protocols import MakerCanvas
-from ...utils import SubplotIndex
+from ...utils import AxisScale, SubplotIndex
 from .parameters import GridParameters, TickParamsParameters
 
 
@@ -67,6 +67,34 @@ class AxisMixin:
                 _ = subplot.set_xlim(lower, upper)
             case GraphAxis.Y:
                 _ = subplot.set_ylim(lower, upper)
+
+    def set_scale(
+        self: MakerCanvas,
+        scale: AxisScale,
+        axis: GraphAxis,
+        index: SubplotIndex = 0,
+    ) -> None:
+        """
+        Set how an axis of the subplot maps values to positions.
+
+        On an axis shared through GraphLayout, this changes every subplot that
+        shares it.
+
+        Parameters
+        ----------
+        scale: AxisScale
+            The scale to set, for example LOG.
+        axis: GraphAxis
+            The axis to set the scale on.
+        index: SubplotIndex
+            The index of the subplot.
+        """
+        subplot = self.access_subplot(index=index)
+        match axis:
+            case GraphAxis.X:
+                subplot.set_xscale(scale.value)
+            case GraphAxis.Y:
+                subplot.set_yscale(scale.value)
 
     def set_ticks(
         self: MakerCanvas,

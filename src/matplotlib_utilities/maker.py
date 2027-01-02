@@ -14,6 +14,7 @@ from .mixin.draw import DrawMixin
 from .parameter import GraphParameters
 from .types import SubplotAxesGrid
 from .utils import (
+    AxisSharing,
     RowColumnIndex,
     SubplotIndex,
 )
@@ -82,10 +83,11 @@ class MatplotGraphMaker(DrawMixin, AxisMixin):
             Whether to show the result.
         """
         self.hide_unused_subplots()
-        self.fig.subplots_adjust(
-            wspace=self.parameters.w_space,
-            hspace=self.parameters.h_space,
-        )
+        if not self.parameters.is_auto_layout_enabled:
+            self.fig.subplots_adjust(
+                wspace=self.parameters.w_space,
+                hspace=self.parameters.h_space,
+            )
         if save_path is not None:
             self.fig.savefig(save_path, bbox_inches="tight")
         if is_showing_result_enabled:
@@ -187,9 +189,11 @@ class MatplotGraphMaker(DrawMixin, AxisMixin):
         """
         plt.rcParams["font.size"] = self.parameters.font_size
         self.parameters.font_family.apply()
+        # Constrained layout ignores the colorbars set_colorbar appends, so they would overlap.
         return plt.figure(
             dpi=self.parameters.dpi,
             figsize=self.parameters.figsize,
+            layout="tight" if self.parameters.is_auto_layout_enabled else None,
         )
 
     def _create_axes_grid(self) -> SubplotAxesGrid:
@@ -204,10 +208,87 @@ class MatplotGraphMaker(DrawMixin, AxisMixin):
         grid_spec = self.fig.add_gridspec(
             nrows=self.layout.row, ncols=self.layout.column
         )
-        return tuple(
-            tuple(
-                self.fig.add_subplot(grid_spec[row_index, column_index])
-                for column_index in range(self.layout.column)
-            )
-            for row_index in range(self.layout.row)
+        grid: list[list[Axes]] = []
+        for row_index in range(self.layout.row):
+            row_axes: list[Axes] = []
+            grid.append(row_axes)
+            for column_index in range(self.layout.column):
+                row_axes.append(
+                    self.fig.add_subplot(
+                        grid_spec[row_index, column_index],
+                        sharex=self._find_shared_axes(
+                            sharing=self.layout.x_sharing,
+                            grid=grid,
+                            column_index=column_index,
+                        ),
+                        sharey=self._find_shared_axes(
+                            sharing=self.layout.y_sharing,
+                            grid=grid,
+                            column_index=column_index,
+                        ),
+                    )
+                )
+        self._hide_shared_tick_labels(grid=grid)
+        return tuple(tuple(row_axes) for row_axes in grid)
+
+    @staticmethod
+    def _find_shared_axes(
+        sharing: AxisSharing, grid: list[list[Axes]], column_index: int
+    ) -> Axes | None:
+        """
+        Find the Axes that the next cell of the last row in grid shares an axis with.
+
+        Parameters
+        ----------
+        sharing: AxisSharing
+            Which subplots share the axis.
+        grid: list[list[Axes]]
+            The Axes created so far, whose last row is being filled.
+        column_index: int
+            The column of the cell about to be created.
+
+        Returns
+        -------
+        Axes | None
+            The first Axes of the sharing group, or None when the cell starts
+            a group or shares nothing.
+        """
+        match sharing:
+            case AxisSharing.NONE:
+                group: list[Axes] = []
+            case AxisSharing.ALL:
+                group = grid[0]
+            case AxisSharing.ROW:
+                group = grid[-1]
+            case AxisSharing.COLUMN:
+                group = [row_axes[column_index] for row_axes in grid[:-1]]
+        return group[0] if group else None
+
+    def _hide_shared_tick_labels(self, grid: list[list[Axes]]) -> None:
+        """
+        Hide the tick labels that repeat those of a neighbor sharing the axis.
+
+        Cells without a subplot are not counted as neighbors, so a column that
+        ends above the last row keeps its x tick labels.
+
+        Parameters
+        ----------
+        grid: list[list[Axes]]
+            The Axes of every cell, indexed as grid[row][column].
+        """
+        is_x_shared_in_column = self.layout.x_sharing in (
+            AxisSharing.ALL,
+            AxisSharing.COLUMN,
         )
+        is_y_shared_in_row = self.layout.y_sharing in (
+            AxisSharing.ALL,
+            AxisSharing.ROW,
+        )
+        for number, (row_index, column_index) in enumerate(self.layout):
+            axes = grid[row_index][column_index]
+            if is_x_shared_in_column and number + self.layout.column < len(self.layout):
+                axes.tick_params(axis="x", which="both", labelbottom=False)
+                axes.xaxis.get_offset_text().set_visible(False)
+            if is_y_shared_in_row and column_index > 0:
+                axes.tick_params(axis="y", which="both", labelleft=False)
+                axes.yaxis.get_offset_text().set_visible(False)

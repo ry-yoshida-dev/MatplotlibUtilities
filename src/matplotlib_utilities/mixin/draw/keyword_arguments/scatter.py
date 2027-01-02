@@ -1,6 +1,7 @@
 from collections.abc import Sequence
 from typing import TypedDict
 
+from matplotlib.colors import Normalize
 from numpy.typing import ArrayLike
 
 from ....utils.color import MplColor, ScatterColorArg
@@ -19,6 +20,7 @@ class ScatterKeywordArguments(TypedDict, total=False):
     cmap: str
     vmin: float
     vmax: float
+    norm: Normalize
     s: float | ArrayLike
     c: ScatterColorArg
     marker: str

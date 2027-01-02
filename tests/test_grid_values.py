@@ -128,7 +128,7 @@ def test_pcolormesh_draws_one_cell_per_value(maker: MatplotGraphMaker) -> None:
 
 
 def test_streamplot_colors_by_data(maker: MatplotGraphMaker) -> None:
-    maker.streamplot(
+    _ = maker.streamplot(
         x=np.linspace(-1, 1, 10),
         y=np.linspace(-1, 1, 8),
         u=-GRID_Y,
@@ -146,7 +146,7 @@ def test_streamplot_rejects_color_values_with_a_fixed_color(
     with pytest.raises(
         ValueError, match="color_values cannot be combined with a fixed color"
     ):
-        maker.streamplot(
+        _ = maker.streamplot(
             x=np.linspace(-1, 1, 10),
             y=np.linspace(-1, 1, 8),
             u=-GRID_Y,
@@ -161,7 +161,7 @@ def test_streamplot_rejects_mismatched_components(maker: MatplotGraphMaker) -> N
     with pytest.raises(
         ValueError, match="u and v must be 2-D arrays of the same shape"
     ):
-        maker.streamplot(
+        _ = maker.streamplot(
             x=np.linspace(-1, 1, 10),
             y=np.linspace(-1, 1, 8),
             u=GRID_X,
@@ -186,11 +186,11 @@ def test_imscatter_repeats_a_single_image_at_every_point(
         y=np.array([0.0, 1.0, 2.0]),
         images=[np.zeros((4, 4))],
         index=_index(maker),
-        subparams=ImscatterParameters(zoom=2.0, cmap=ColorMap.GRAY, zorder=3.0),
+        subparams=ImscatterParameters(zoom=2.0, cmap=ColorMap.GRAY, zorder=7.0),
     )
     boxes = _image_boxes(maker)
     assert [box.xy for box in boxes] == [(0.0, 0.0), (5.0, 1.0), (10.0, 2.0)]
-    assert all(box.get_zorder() == pytest.approx(3.0) for box in boxes)
+    assert all(box.get_zorder() == pytest.approx(7.0) for box in boxes)
     x_lower, x_upper = _subplot(maker).get_xlim()
     assert x_lower <= 0.0 and x_upper >= 10.0
 
@@ -233,7 +233,7 @@ def test_span_shades_the_selected_range(
     expected_x: tuple[float, float],
     expected_y: tuple[float, float],
 ) -> None:
-    maker.span(
+    _ = maker.span(
         start=2.0,
         end=4.0,
         orientation=orientation,
@@ -250,7 +250,7 @@ def test_span_shades_the_selected_range(
 
 def test_span_rejects_an_empty_range(maker: MatplotGraphMaker) -> None:
     with pytest.raises(ValueError, match="start must be less than end"):
-        maker.span(
+        _ = maker.span(
             start=1.0, end=1.0, orientation=Orientation.VERTICAL, index=_index(maker)
         )
 
@@ -272,3 +272,40 @@ def test_span_rejects_an_empty_range(maker: MatplotGraphMaker) -> None:
 def test_parameters_reject_invalid_settings(build: Callable[[], object]) -> None:
     with pytest.raises(ValueError):
         _ = build()
+
+
+@pytest.mark.parametrize(
+    "draw", [MatplotGraphMaker.contour, MatplotGraphMaker.contourf]
+)
+def test_contours_lie_on_the_given_grid(
+    draw: Callable[..., ContourSet], maker: MatplotGraphMaker
+) -> None:
+    x, y = np.meshgrid(np.linspace(10.0, 14.0, 10), np.linspace(-3.0, -1.0, 8))
+    _ = draw(maker, z=x + y, x=x, y=y)
+    subplot = _subplot(maker)
+    assert subplot.get_xlim() == (10.0, 14.0)
+    assert subplot.get_ylim() == (-3.0, -1.0)
+
+
+def test_contours_without_a_grid_use_the_array_indices(
+    maker: MatplotGraphMaker,
+) -> None:
+    _ = maker.contour(z=GRID_Z)
+    assert _subplot(maker).get_xlim() == (0.0, 9.0)
+    assert _subplot(maker).get_ylim() == (0.0, 7.0)
+
+
+def test_a_grid_needs_both_coordinates(maker: MatplotGraphMaker) -> None:
+    with pytest.raises(ValueError, match="x and y"):
+        _ = maker.contour(z=GRID_Z, x=GRID_X)
+    with pytest.raises(ValueError, match="x and y"):
+        _ = maker.contour(z=GRID_Z, y=GRID_Y)
+
+
+def test_streamlines_take_values_of_the_shape_of_the_field(
+    maker: MatplotGraphMaker,
+) -> None:
+    with pytest.raises(ValueError, match="color_values must have the shape of u"):
+        _ = maker.streamplot(
+            x=GRID_X, y=GRID_Y, u=GRID_X, v=GRID_Y, color_values=GRID_Z[:-1]
+        )

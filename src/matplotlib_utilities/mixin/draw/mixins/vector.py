@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 from array_type import NumericArray
+from matplotlib.patches import FancyArrow
+from matplotlib.quiver import Quiver
+from matplotlib.streamplot import StreamplotSet
 
 from ....protocols import MakerCanvas
 from ....utils import SubplotIndex
@@ -22,7 +25,7 @@ class VectorDrawMixin:
         dy: float,
         index: SubplotIndex = 0,
         subparams: ArrowParameters = ArrowParameters(),
-    ) -> None:
+    ) -> FancyArrow:
         """
         Draw an arrow from (x, y) to (x + dx, y + dy) on the subplot.
 
@@ -36,9 +39,14 @@ class VectorDrawMixin:
             Subplot index.
         subparams
             Geometry and patch keyword arguments (width, head shape, color, etc.).
+
+        Returns
+        -------
+        FancyArrow
+            The drawn arrow.
         """
         subplot = self.access_subplot(index=index)
-        _ = subplot.arrow(x, y, dx, dy, **subparams.to_dict)
+        return subplot.arrow(x, y, dx, dy, **subparams.to_dict)
 
     def quiver(
         self: MakerCanvas,
@@ -49,7 +57,7 @@ class VectorDrawMixin:
         y: NumericArray | None = None,
         c: NumericArray | None = None,
         subparams: QuiverParameters = QuiverParameters(),
-    ) -> None:
+    ) -> Quiver:
         """
         Plot a 2D vector field on the subplot.
 
@@ -71,12 +79,18 @@ class VectorDrawMixin:
             Omit to skip colormap coloring.
         subparams
             Arrow geometry, scaling, styling, and colormap keyword arguments.
+
+        Returns
+        -------
+        Quiver
+            The drawn arrows, which set_colorbar accepts as mappable when c is
+            given.
         """
         ArgumentValidator.require_both_or_neither(x=x, y=y)
         subplot = self.access_subplot(index=index)
         positions: tuple[NumericArray, ...] = () if x is None or y is None else (x, y)
         color_data: tuple[NumericArray, ...] = () if c is None else (c,)
-        _ = subplot.quiver(*positions, u, v, *color_data, **subparams.to_dict)
+        return subplot.quiver(*positions, u, v, *color_data, **subparams.to_dict)
 
     def streamplot(
         self: MakerCanvas,
@@ -87,7 +101,7 @@ class VectorDrawMixin:
         index: SubplotIndex = 0,
         color_values: NumericArray | None = None,
         subparams: StreamplotParameters = StreamplotParameters(),
-    ) -> None:
+    ) -> StreamplotSet:
         """
         Draw streamlines of a 2D vector field on the subplot.
 
@@ -105,6 +119,12 @@ class VectorDrawMixin:
             colormap, for example the speed.
         subparams: StreamplotParameters
             The subparameters for the streamline plot.
+
+        Returns
+        -------
+        StreamplotSet
+            The drawn streamlines and arrows. Its lines attribute is what
+            set_colorbar accepts as mappable when color_values is given.
 
         Raises
         ------
@@ -127,4 +147,4 @@ class VectorDrawMixin:
         keyword_arguments = subparams.to_dict
         if color_values is not None:
             keyword_arguments["color"] = color_values
-        _ = subplot.streamplot(x, y, u, v, **keyword_arguments)
+        return subplot.streamplot(x, y, u, v, **keyword_arguments)
